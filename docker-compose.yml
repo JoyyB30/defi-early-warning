@@ -1,0 +1,20 @@
+# One server for many users: `docker compose up -d`
+#   monitor   = one shared block scanner + Telegram bot + e-mail + optional mempool watch
+#   dashboard = the Streamlit app (reads the same database), open on port 8501
+services:
+  monitor:
+    build: .
+    command: python -m monitor.run
+    env_file: .env
+    environment: [MONITOR_DB=/data/monitor.db]
+    volumes: [monitor-data:/data]
+    restart: unless-stopped
+  dashboard:
+    build: .
+    env_file: .env
+    environment: [MONITOR_DB=/data/monitor.db]
+    volumes: [monitor-data:/data]
+    ports: ["8501:8501"]
+    restart: unless-stopped
+volumes:
+  monitor-data:

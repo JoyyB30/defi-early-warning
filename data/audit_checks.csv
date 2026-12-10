@@ -1,0 +1,7 @@
+check,value,note,ok
+"Alert count recomputed from the 48,864 hourly scores","15 of 2,000",identical to the stored result,True
+Completeness: 24 hourly checks for every normal wallet,"2,000 of 2,000",no missing observations,True
+No duplicate wallets,0 duplicates,,True
+Decision rule: maximum of the 24 hourly scores ≥ frozen threshold,0.011979,identical to the study,True
+Consistency with the calibration budget (0.5%),0.75% vs 0.50%,P(≥15 false warnings | rate 0.5%) = 8%: consistent,True
+False warnings by age stratum,5 · 5 · 5,under 30 days · 30–365 days · over 1 year,True

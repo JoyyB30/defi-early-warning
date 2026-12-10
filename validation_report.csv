@@ -1,0 +1,12 @@
+check,name,result,detail
+V1,numpy model = PyTorch model,FAIL,torch not installed: run `pip install torch` and repeat
+V2a,hourly scores reproduced,PASS,"48,864 hourly rows (2,036 wallets x 24); largest relative difference 2.3e-07"
+V2b,wallet scores = Colab scores,PASS,"2,036 wallets (36 exploit + 2,000 normal); largest relative difference 0.04% (32-bit rounding), while the score closest to the threshold is 2.6% away from it, so no alert can change"
+V2c,alert decision identical for every wallet,PASS,0 wallets disagree
+V2d,alerting hours and lead times identical,PASS,hours above threshold and first-alert time compared for all wallets
+V3a,exploits detected,PASS,dashboard 19/36 · thesis 19/36
+V3b,false-warning rate (main rule),PASS,dashboard 15/2000 = 0.75% · thesis 0.75%
+V3c,false-warning rate (reference rule),PASS,dashboard 69/2000 = 3.45% · thesis 3.45%
+V3d,AUC,PASS,dashboard 0.8070 · thesis 0.8070
+V3e,median lead time,PASS,dashboard 24 h · thesis 24 h
+V3f,persistent / onset alerts,PASS,"dashboard 17 persistent, 2 onset · thesis 17 and 2"

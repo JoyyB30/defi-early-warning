@@ -1,0 +1,20 @@
+wid,score,changes_needed,ways,example,score_after,case_id,type
+E00014,0.1327236741781234,2,1,Flash-loan callback + DeFi selectors,1.0249564728799971e-06,EXP027,Older wallet with a flash-loan contract
+E00015,0.0576271601021289,1,1,DeFi selectors,1.0263279624685613e-06,EXP028,Older wallet with DeFi contracts
+E00016,0.5552844405174255,2,2,Wallet age + Flash-loan callback or Flash-loan callback + DeFi selectors,2.4732942923340793e-06,EXP029,Older wallet with a flash-loan contract
+E00018,321.4894104003906,3,1,Contracts deployed + Flash-loan callback + DeFi selectors,8.08588640192435e-06,EXP031,Fresh wallet building contracts
+E00021,40.61405944824219,2,2,Wallet age + Contracts deployed or Contracts deployed + DeFi selectors,8.420270503961547e-06,EXP034,Fresh wallet building contracts
+E00022,448.7782287597656,3,1,Contracts deployed + Flash-loan callback + DeFi selectors,8.349525933226687e-05,EXP036,Fresh wallet building contracts
+E00023,0.1602956056594848,2,1,Flash-loan callback + DeFi selectors,2.1081640588042443e-05,EXP038,Older wallet with a flash-loan contract
+E00024,0.2348352670669555,1,1,Contracts deployed,0.0001354284008812101,EXP039,Fresh wallet building contracts
+E00026,0.1191842928528785,2,1,Flash-loan callback + DeFi selectors,9.944890661491475e-05,EXP042,Older wallet with a flash-loan contract
+E00027,1.0005041360855105,2,1,Flash-loan callback + DeFi selectors,7.000914123977964e-06,EXP043,Fresh wallet building contracts
+E00028,0.0720711722970008,2,1,Flash-loan callback + DeFi selectors,1.1722914337042312e-06,EXP047,Older wallet with a flash-loan contract
+E00029,0.0724373236298561,2,1,Flash-loan callback + DeFi selectors,1.1756602453042813e-06,EXP046,Older wallet with a flash-loan contract
+E00031,0.1046546995639801,1,1,DeFi selectors,1.344192829340803e-06,EXP049,Older wallet with DeFi contracts
+E00033,0.0759358257055282,1,1,Flash-loan callback,0.005038406102054675,EXP052,Older wallet with a flash-loan contract
+E00036,0.2418922185897827,2,1,Flash-loan callback + DeFi selectors,7.709882955471889e-06,EXP055,Older wallet with a flash-loan contract
+E00037,0.0783778727054596,1,1,Flash-loan callback,0.004120066765608499,EXP056,Older wallet with a flash-loan contract
+E00040,225.7712860107422,2,1,Contracts deployed + DeFi selectors,0.002920896951460842,EXP059,Older wallet with DeFi contracts
+E00042,0.4105733335018158,2,2,Wallet age + Flash-loan callback or Flash-loan callback + DeFi selectors,4.493774222661766e-06,EXP062,Older wallet with a flash-loan contract
+E00048,0.327026754617691,2,2,Wallet age + Flash-loan callback or Flash-loan callback + DeFi selectors,1.4779629585367122e-06,EXP071,Older wallet with a flash-loan contract
