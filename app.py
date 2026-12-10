@@ -1183,6 +1183,29 @@ def page_alerts():
 
 
 # ---------------------------------------------------------------- navigation
+# ---------------------------------------------------------------- hosted monitor
+@st.cache_resource(show_spinner=False)
+def _hosted_monitor():
+    """When the dashboard is hosted (e.g. Streamlit Community Cloud) with RUN_MONITOR = "1" in its secrets,
+    start the block scanner and the Telegram bot inside this process, once. In Colab cell 6 starts them instead."""
+    try: sec = dict(st.secrets)
+    except Exception: sec = {}
+    if str(sec.get("RUN_MONITOR", os.environ.get("RUN_MONITOR", ""))).strip().lower() not in ("1", "true", "yes"):
+        return False
+    for k in ("ETHERSCAN_KEY", "TELEGRAM_BOT_TOKEN", "ALCHEMY_WSS", "BREVO_API_KEY", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM",
+              "MAX_WALLETS_PER_BLOCK", "ETHERSCAN_GAP"):
+        if sec.get(k): os.environ[k] = str(sec[k])
+    if not os.environ.get("ETHERSCAN_KEY"): return False
+    import logging
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    from monitor import run as MR
+    MR.start()
+    return True
+
+
+try: _hosted_monitor()
+except Exception as _e: print("hosted monitor did not start:", _e)
+
 P_OV = st.Page(page_overview, title="Detection Overview", icon=":material/dashboard:", url_path="overview", default=True)
 P_WA = st.Page(page_wallet, title="Wallet Analysis", icon=":material/account_balance_wallet:", url_path="wallet")
 P_BA = st.Page(page_behaviour, title="Behaviour Analysis", icon=":material/insights:", url_path="behaviour")
